@@ -1,6 +1,6 @@
 # tmux-paneshot
 
-在 tmux 分屏中打开当前 pane 的只读滚动历史快照。一键捕获完整 scrollback（保留 ANSI 颜色），并排查看——非常适合在终端 AI 工具（如 Claude Code）中回看长输出的同时继续对话。
+在 tmux 分屏中打开当前 pane 的只读滚动历史快照。一键捕获完整 scrollback（保留 ANSI 颜色），并排查看——任何时候想回看 pane 历史输出而不打断当前工作，都能用。
 
 ## 功能
 
