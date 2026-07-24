@@ -49,8 +49,8 @@ set -g @paneshot-key-top 'E'
 # Snapshot pane size (default: 45%)
 set -g @paneshot-size '45%'
 
-# Pager command (default: less -R --mouse)
-set -g @paneshot-pager 'less -R --mouse'
+# Pager command (default: less -R --mouse -f)
+set -g @paneshot-pager 'less -R --mouse -f'
 
 # Border label text (default: Paneshot)
 set -g @paneshot-border-label 'Paneshot'
@@ -71,8 +71,13 @@ The default pager uses `less --mouse` to enable mouse wheel scrolling inside the
 If you prefer native text selection over mouse scrolling, you can disable it:
 
 ```bash
-set -g @paneshot-pager 'less -R'
+set -g @paneshot-pager 'less -R -f'
 ```
+
+The `-f` flag tells `less` to skip its "may be a binary file" prompt. Without
+it, a scrollback containing Nerd Font / Powerline glyphs (Unicode Private Use
+Area) is detected as binary, and the snapshot pane closes immediately. Keep
+`-f` in any custom `less` pager command.
 
 ## License
 

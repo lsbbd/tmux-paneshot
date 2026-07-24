@@ -47,8 +47,8 @@ set -g @paneshot-key-top 'E'
 # 快照 pane 占比（默认：45%）
 set -g @paneshot-size '45%'
 
-# 分页器命令（默认：less -R --mouse）
-set -g @paneshot-pager 'less -R --mouse'
+# 分页器命令（默认：less -R --mouse -f）
+set -g @paneshot-pager 'less -R --mouse -f'
 
 # 边框标签文字（默认：Paneshot）
 set -g @paneshot-border-label 'Paneshot'
@@ -69,8 +69,12 @@ set -g @paneshot-border-label 'Paneshot'
 如果你更需要原生文本选择而非鼠标滚轮，可以关闭它：
 
 ```bash
-set -g @paneshot-pager 'less -R'
+set -g @paneshot-pager 'less -R -f'
 ```
+
+`-f` 让 `less` 跳过「may be a binary file」确认提示。不加的话，含 Nerd Font /
+Powerline 图标（Unicode 私用区 PUA）的 scrollback 会被判为二进制，快照 pane 会
+立即关闭。自定义 `less` pager 时请保留 `-f`。
 
 ## 许可证
 

@@ -8,7 +8,7 @@ source "$CURRENT_DIR/helpers.sh"
 
 dir="${1:-right}"
 size=$(get_tmux_option "@paneshot-size" "45%")
-pager=$(get_tmux_option "@paneshot-pager" "less -R --mouse")
+pager=$(get_tmux_option "@paneshot-pager" "less -R --mouse -f")
 label=$(get_tmux_option "@paneshot-border-label" "Paneshot")
 
 win_id=$(tmux display-message -p '#{window_id}')
